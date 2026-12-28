@@ -22,9 +22,10 @@ function cuadro(t) {
   if (flujo && !lento) { lentos = ritmo > 25 ? lentos + 1 : 0; if (lentos > 90) lento = true; }
   const fps = lento ? Math.min(30, preset.fps) : preset.fps;
   if (!flujo || video.readyState < 2 || !video.videoWidth || t - ultimo < 1000 / fps - 5) return;
-  ultimo = t; const a = pantalla.width / pantalla.height, va = video.videoWidth / video.videoHeight, crop = [(va > a ? a / va : 1) / zoom, (va > a ? 1 : va / a) / zoom];
+  ultimo = t; const a = pantalla.width / pantalla.height, va = video.videoWidth / video.videoHeight, z = zoom * (preset.limpio ? 1 : lado === 'user' ? 1.12 : preset.lente), crop = [(va > a ? a / va : 1) / z, (va > a ? 1 : va / a) / z];
   filma.cuadro(video, { p: preset, t: t / 1000, crop, espejo: lado === 'user' ? 1 : 0, zumba: vz, rapido: !lento && preset.fps > 45 && camFps > 45 });
   ctx.drawImage(gc, 0, 0);
+  audio?.cuadro(t / 1000, vz);
   if (grabador) $('reloj').textContent = mmss((t - desde) / 1000);
 }
 
@@ -45,15 +46,8 @@ async function abre() {
     $('inicio').hidden = true; $('rec').disabled = false; return true;
   } catch (e) { falla(e); return false; } finally { abriendo = false; }
 }
-function microfono() {
-  const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-  if (!audio) {
-    const c = new A(), g = c.createBiquadFilter(), ag = c.createBiquadFilter(), niv = c.createDynamicsCompressor(), vol = c.createGain(), sale = c.createMediaStreamDestination();
-    g.type = 'highpass'; ag.type = 'lowpass'; niv.knee.value = 12; niv.attack.value = .008; niv.release.value = .9; g.connect(ag).connect(niv).connect(vol).connect(sale); audio = { c, g, ag, niv, vol, sale, fuente: null };
-  }
-  audio.c.resume?.(); audio.fuente?.disconnect(); audio.fuente = null; if (flujo.getAudioTracks().length) { audio.fuente = audio.c.createMediaStreamSource(new MediaStream(flujo.getAudioTracks())); audio.fuente.connect(audio.g); } tono();
-}
-function tono() { if (!audio) return; const [a, b, n] = preset.audio; audio.niv.threshold.value = -36 * n; audio.niv.ratio.value = 1 + 7 * n; audio.vol.gain.value = 1 + .5 * n; audio.g.frequency.value = a; audio.ag.frequency.value = Math.min(b, audio.c.sampleRate / 2 - 100); }
+function microfono() { audio ||= window.Sonido?.(); if (!audio) return; audio.c.resume?.(); audio.enchufa(flujo); tono(); }
+function tono() { audio?.pone(preset.audio); }
 
 // ---------- grabar ----------
 function graba() {
