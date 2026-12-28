@@ -17,11 +17,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tecla.chica{padding:9px 14px;min-height:44px;font-size:14px}
 .tecla.fuerte{background:var(--rojo);color:#fff;box-shadow:0 2px 0 #8d140d}
 .tecla[aria-pressed=true]{background:#ffe27a}
-.estado{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:8px;color:#fff;font:400 26px/1 VT323,monospace;background:#0b0c0dcc;border-radius:6px;padding:4px 10px}
+.estado{margin-left:auto;display:flex;align-items:center;gap:8px;font:400 28px/1 VT323,monospace}
 .estado i{width:12px;height:12px;border-radius:50%;background:var(--rojo);animation:late 1s steps(2,jump-none) infinite}
 @keyframes late{to{opacity:.15}}
-.zoomtxt{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font:400 26px/1 VT323,monospace;background:#0b0c0dcc;border-radius:6px;padding:4px 10px}
-.opciones{display:flex;gap:8px}
+.zoomtxt{font:400 24px/1 VT323,monospace}
+.opciones{display:flex;align-items:center;gap:10px;min-height:44px}
 .estante{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -12px;padding:8px 12px 6px;flex:none}
 .estante::-webkit-scrollbar{display:none}
 /* cada estilo es un casete */

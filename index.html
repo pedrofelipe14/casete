@@ -23,14 +23,13 @@
       <p id="mensaje">Grabá con tu celular como si fuera una filmadora vieja.</p>
       <button id="encender" class="tecla">encender la cámara</button>
     </div>
-    <div id="estado" class="estado" hidden><i></i><span id="reloj">0:00</span></div>
-    <div id="zoomtxt" class="zoomtxt" hidden></div>
   </section>
 
   <div class="opciones">
     <button id="formato" class="tecla chica" aria-label="cambiar formato">9:16</button>
-    <button id="fecha" class="tecla chica">fecha: hoy</button>
     <button id="luz" class="tecla chica" hidden aria-pressed="false">linterna</button>
+    <div id="zoomtxt" class="zoomtxt" hidden></div>
+    <div id="estado" class="estado" hidden><i></i><span id="reloj">0:00</span></div>
   </div>
 
   <div id="estante" class="estante" role="radiogroup" aria-label="casetes"></div>
@@ -55,11 +54,6 @@
   <p id="aviso" role="status"></p>
 </dialog>
 
-<dialog id="cuando">
-  <h2>fecha en el video</h2>
-  <label>qué día aparece<input id="dia" type="date"></label>
-  <div class="fila"><button id="sinfecha" class="tecla">sin fecha</button><button id="hoy" class="tecla">hoy</button><button id="usar" class="tecla fuerte">usar esta</button></div>
-</dialog>
 <script src="presets.js"></script>
 <script src="app.js"></script>
 </body>
