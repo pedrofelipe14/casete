@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>casete</title>
+<meta name="description" content="Grabá con tu celular como si fuera una filmadora vieja.">
+<meta name="theme-color" content="#b9bdc1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="casete">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="icon" href="img/icono-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="camara">
+  <section class="visor" aria-label="visor">
+    <canvas id="pantalla"></canvas>
+    <div id="inicio" class="tapa">
+      <h1>casete</h1>
+      <p id="mensaje">Grabá con tu celular como si fuera una filmadora vieja.</p>
+      <button id="encender" class="tecla">encender la cámara</button>
+    </div>
+    <div id="estado" class="estado" hidden><i></i><span id="reloj">0:00</span></div>
+    <div id="zoomtxt" class="zoomtxt" hidden></div>
+  </section>
+
+  <div class="opciones">
+    <button id="formato" class="tecla chica" aria-label="cambiar formato">9:16</button>
+    <button id="fecha" class="tecla chica">fecha: hoy</button>
+    <button id="luz" class="tecla chica" hidden aria-pressed="false">linterna</button>
+  </div>
+
+  <div id="estante" class="estante" role="radiogroup" aria-label="casetes"></div>
+
+  <div class="mandos">
+    <button id="girar" class="redonda" aria-label="cambiar de cámara">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14-4.5M20 13a8 8 0 0 1-14 4.5"/><path d="M18.5 2.5v4.3h-4.3M5.500 21.500v-4.300h4.300"/></svg>
+    </button>
+    <button id="rec" class="rec" aria-label="grabar" disabled><i></i></button>
+    <div class="zoom" role="group" aria-label="zoom">
+      <button id="lejos" aria-label="alejar">W</button><button id="cerca" aria-label="acercar">T</button>
+    </div>
+  </div>
+</main>
+
+<dialog id="ver">
+  <video id="toma" playsinline controls loop></video>
+  <div class="fila">
+    <button id="borrar" class="tecla">borrar</button>
+    <button id="guardar" class="tecla fuerte">guardar video</button>
+  </div>
+  <p id="aviso" role="status"></p>
+</dialog>
+
+<dialog id="cuando">
+  <h2>fecha en el video</h2>
+  <label>qué día aparece<input id="dia" type="date"></label>
+  <div class="fila"><button id="sinfecha" class="tecla">sin fecha</button><button id="hoy" class="tecla">hoy</button><button id="usar" class="tecla fuerte">usar esta</button></div>
+</dialog>
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
